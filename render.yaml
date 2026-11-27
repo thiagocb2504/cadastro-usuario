@@ -1,0 +1,10 @@
+# Blueprint do Render: um serviço web gratuito a partir do Dockerfile
+services:
+  - type: web
+    name: cadastro-usuario
+    runtime: docker
+    plan: free
+    healthCheckPath: /v3/api-docs
+    envVars:
+      - key: H2_CONSOLE_ENABLED
+        value: "false"

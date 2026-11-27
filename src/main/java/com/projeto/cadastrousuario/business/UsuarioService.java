@@ -1,6 +1,7 @@
 package com.projeto.cadastrousuario.business;
 
 
+import com.projeto.cadastrousuario.business.exceptions.RecursoNaoEncontradoException;
 import com.projeto.cadastrousuario.infrastructure.entitys.Usuario;
 import com.projeto.cadastrousuario.infrastructure.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
@@ -21,7 +22,7 @@ public class UsuarioService {
     public Usuario buscarUsuarioPorEmail(String email) {
 
         return repository.findByEmail(email).orElseThrow(
-                () -> new RuntimeException("Email não encontrado")
+                () -> new RecursoNaoEncontradoException("Email não encontrado")
         );
     }
 
@@ -31,7 +32,7 @@ public class UsuarioService {
 
     public void atualizarUsuarioPorId(Integer id, Usuario usuario) {
         Usuario usuarioEntity = repository.findById(id).orElseThrow(() ->
-                new RuntimeException("Usuario não encontrado"));
+                new RecursoNaoEncontradoException("Usuario não encontrado"));
         Usuario usuarioAtualizado = Usuario.builder()
                 .email(usuario.getEmail() != null ? usuario.getEmail() :
                         usuarioEntity.getEmail())

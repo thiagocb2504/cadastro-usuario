@@ -37,3 +37,32 @@ O backend foi desenvolvido com:
 
 
 
+
+---
+
+## 📘 Documentação interativa (Swagger)
+
+Com a aplicação rodando, abra `http://localhost:8082/` — a raiz leva para o Swagger UI
+(`/swagger-ui/index.html`), onde dá para testar cada rota direto no navegador.
+
+Respostas de erro:
+
+- `404` quando o e-mail ou o id não existe: `{"erro": "Email não encontrado"}`
+- `409` quando o e-mail já está cadastrado
+
+## ✅ Testes
+
+```bash
+./mvnw test
+```
+
+Os testes de integração (`UsuarioControllerTest`) sobem a aplicação e percorrem o ciclo completo:
+criar, buscar, atualizar, excluir e os casos de erro.
+
+## ☁️ Deploy
+
+O projeto tem `Dockerfile` e `render.yaml` para publicar no [Render](https://render.com) no plano gratuito.
+A porta vem da variável `PORT` (localmente, 8082).
+
+O console do H2 fica desligado por padrão, porque num servidor público ele permitiria executar
+código remotamente. Para usar localmente: `H2_CONSOLE_ENABLED=true ./mvnw spring-boot:run`.
